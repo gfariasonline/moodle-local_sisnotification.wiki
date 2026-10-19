@@ -137,9 +137,9 @@ Situações possíveis:
 | **Aceita** | O sistema de mensagens do Moodle aceitou a mensagem. **Não confirma** que o aluno recebeu ou leu. |
 | **Cancelada** | Não foi enviada. A coluna **Motivo** explica o porquê (regra pausada, aluno voltou a acessar, atividade concluída, inscrição suspensa etc.). |
 | **Falhou** | O envio falhou. |
-| **Incerta** | O Moodle não confirmou se a mensagem foi aceita. Ela **não é reenviada automaticamente**; verifique o caso antes de tomar outra ação. |
+| **Incerta** | O Moodle não confirmou se a mensagem foi aceita. Ela **não é reenviada automaticamente**; verifique o caso antes de tomar outra ação. Se o Moodle lançar um erro ao enviar, o sistema tenta de novo até 3 vezes, com intervalo crescente, antes de marcar a mensagem como incerta. |
 
-O histórico é mantido por 180 dias por padrão; o administrador pode mudar esse prazo nas configurações do plugin.
+Os envios **aceitos, cancelados e que falharam** são mantidos por 180 dias por padrão; o administrador pode mudar esse prazo nas configurações do plugin. Os envios **incertos**, **aguardando** e **em processamento** não são apagados por esse prazo.
 
 ## 10. O que o aluno recebe
 
@@ -165,6 +165,12 @@ Não. Pausar mantém a data de ativação e os contadores; só as mensagens que 
 
 **Quero mudar os dias de uma regra já habilitada.**
 Pause a regra, edite, marque **Reiniciar o ciclo** e habilite de novo.
+
+**Excluí a atividade usada por uma regra. O que acontece?**
+A regra é pausada automaticamente e o ciclo é reiniciado. As mensagens que aguardavam envio ficam como **Canceladas**, com o motivo "Atividade alvo excluída". Para voltar a usar a regra, edite-a, escolha outra atividade, marque **Reiniciar o ciclo** e habilite de novo.
+
+**Desativei o rastreamento de conclusão do curso. Perco os ciclos dos alunos?**
+Não. Enquanto a conclusão estiver desligada, as regras de conclusão (do curso ou de uma atividade) ficam em espera e nenhuma mensagem é enviada. Quando o rastreamento for religado, elas retomam sozinhas; as mensagens canceladas por esse motivo voltam a ser agendadas.
 
 **O que acontece no backup e na restauração do curso?**
 O backup guarda apenas a configuração. Na restauração, as regras voltam **desabilitadas** e as atividades são remapeadas. Ao reiniciar um curso, as regras são pausadas e os ciclos dos alunos são limpos.
