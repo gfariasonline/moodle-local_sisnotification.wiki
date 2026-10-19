@@ -136,10 +136,9 @@ Situações possíveis:
 | **Em processamento** | Está sendo enviada agora. |
 | **Aceita** | O sistema de mensagens do Moodle aceitou a mensagem. **Não confirma** que o aluno recebeu ou leu. |
 | **Cancelada** | Não foi enviada. A coluna **Motivo** explica o porquê (regra pausada, aluno voltou a acessar, atividade concluída, inscrição suspensa etc.). |
-| **Falhou** | O envio falhou. |
 | **Incerta** | O Moodle não confirmou se a mensagem foi aceita. Ela **não é reenviada automaticamente**; verifique o caso antes de tomar outra ação. Se o Moodle lançar um erro ao enviar, o sistema tenta de novo até 3 vezes, com intervalo crescente, antes de marcar a mensagem como incerta. |
 
-Os envios **aceitos, cancelados e que falharam** são mantidos por 180 dias por padrão; o administrador pode mudar esse prazo nas configurações do plugin. Os envios **incertos**, **aguardando** e **em processamento** não são apagados por esse prazo.
+Os envios **aceitos e cancelados** são mantidos por 180 dias por padrão; o administrador pode mudar esse prazo nas configurações do plugin. Os envios **incertos**, **aguardando** e **em processamento** não são apagados por esse prazo.
 
 ## 10. O que o aluno recebe
 
