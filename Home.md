@@ -22,7 +22,7 @@ Este tutorial mostra, passo a passo, como criar, testar e acompanhar uma regra. 
 
 ## 1. Antes de começar
 
-- Você precisa da permissão **Gerenciar regras de notificação do curso** (`local/sis_notification:manage`). Por padrão, ela fica com professores com permissão de edição e gerentes.
+- Você precisa da permissão **Gerenciar regras de notificação do curso** (`local/sis_notification:manage`). Por padrão, ela fica com professores com permissão de edição e gerentes. Em cursos com **grupos separados**, também é preciso a permissão `moodle/site:accessallgroups`, porque as regras valem para o curso inteiro.
 - O **cron** do Moodle precisa estar funcionando: a verificação das regras roda a cada 5 minutos e o envio usa tarefas do próprio Moodle.
 - Para regras de **conclusão** (do curso ou de uma atividade), ative o *rastreamento de conclusão* no curso.
 - As mensagens usam o sistema de mensagens do Moodle. Se o administrador habilitou o e-mail como forma de envio, o aluno recebe também por e-mail.
