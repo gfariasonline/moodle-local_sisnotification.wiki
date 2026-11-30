@@ -1,6 +1,6 @@
 # SIS Notification — Tutorial de uso
 
-O **SIS Notification** (`local_sis_notification`) adiciona a opção **Notificações** a cada curso do Moodle. Com ela, o professor cria **regras** que enviam uma mensagem automática aos alunos quando uma condição é atendida, por exemplo: *"aluno que não acessa o curso há 7 dias"*.
+O **SIS Notification** (`local_sisnotification`) adiciona a opção **Notificações** a cada curso do Moodle. Com ela, o professor cria **regras** que enviam uma mensagem automática aos alunos quando uma condição é atendida, por exemplo: *"aluno que não acessa o curso há 7 dias"*.
 
 Este tutorial mostra, passo a passo, como criar, testar e acompanhar uma regra. As imagens foram feitas no Moodle 4.5, em português do Brasil, com um curso de demonstração.
 
@@ -22,7 +22,7 @@ Este tutorial mostra, passo a passo, como criar, testar e acompanhar uma regra. 
 
 ## 1. Antes de começar
 
-- Você precisa da permissão **Gerenciar regras de notificação do curso** (`local/sis_notification:manage`). Por padrão, ela fica com professores com permissão de edição e gerentes. Em cursos com **grupos separados**, também é preciso a permissão `moodle/site:accessallgroups`, porque as regras valem para o curso inteiro.
+- Você precisa da permissão **Gerenciar regras de notificação do curso** (`local/sisnotification:manage`). Por padrão, ela fica com professores com permissão de edição e gerentes. Em cursos com **grupos separados**, também é preciso a permissão `moodle/site:accessallgroups`, porque as regras valem para o curso inteiro.
 - O **cron** do Moodle precisa estar funcionando: a verificação das regras roda a cada 5 minutos e o envio usa tarefas do próprio Moodle.
 - Para regras de **conclusão** (do curso ou de uma atividade), ative o *rastreamento de conclusão* no curso.
 - As mensagens usam o sistema de mensagens do Moodle. Se o administrador habilitou o e-mail como forma de envio, o aluno recebe também por e-mail.
@@ -124,7 +124,7 @@ Use **Contar alunos elegíveis** para saber quantos alunos poderiam receber a me
 
 ## 9. Acompanhar o histórico de envios
 
-Em **Ver histórico** você vê os envios feitos aos alunos do curso (o conteúdo das mensagens não é exibido). É possível filtrar por regra e por situação. Para ver o histórico é preciso a permissão `local/sis_notification:viewhistory`; em cursos com grupos separados, cada professor vê apenas os alunos dos seus grupos.
+Em **Ver histórico** você vê os envios feitos aos alunos do curso (o conteúdo das mensagens não é exibido). É possível filtrar por regra e por situação. Para ver o histórico é preciso a permissão `local/sisnotification:viewhistory`; em cursos com grupos separados, cada professor vê apenas os alunos dos seus grupos.
 
 ![Histórico de notificações](images/09-historico.png)
 
