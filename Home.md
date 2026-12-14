@@ -53,15 +53,34 @@ Em **Notificar alunos**, escolha quando a mensagem deve ser enviada:
 
 | Condição | Quando a mensagem é enviada |
 |---|---|
-| **que não acessaram o curso** | O aluno ficou o número de dias informado sem acessar o curso. |
-| **que não concluíram o curso** | O curso continua incompleto depois do número de dias informado. |
-| **que não concluíram uma atividade** | Uma atividade escolhida continua incompleta. Aparece o campo **Atividade**, com as atividades do curso que têm conclusão habilitada. |
+| **Que estão sem acessar o curso pelo período informado** | Inclui quem nunca entrou e quem deixou de voltar. Um novo acesso reinicia a contagem de inatividade. |
+| **Que nunca acessaram o curso** | Somente quem não tem acesso registrado nem conclusão do curso. Entrar na plataforma não é entrar no curso. O primeiro acesso interrompe os convites. |
+| **Que não concluíram o curso** | O curso continua incompleto depois do número de dias informado. |
+| **Que não concluíram uma atividade** | Uma atividade escolhida continua incompleta. Aparece o campo **Atividade**, com as atividades do curso que têm conclusão habilitada. |
+| **Que foram reprovados e ainda possuem tentativas disponíveis** | Selecione um **Questionário** do curso. O aluno precisa ter nota final abaixo da mínima e poder tentar de novo, mesmo se já concluiu o curso. Não exige rastreamento de conclusão. |
 
 Em **Dias**, informe de 1 a 3650. Cada dia conta como um período de 24 horas.
 
-![Condições disponíveis no formulário](images/06-condicoes.png)
+![Exemplo do formulário anterior à versão 0.3.0, sem as duas novas opções](images/06-condicoes.png)
 
-> **Importante:** a contagem nunca começa antes de a regra ser habilitada. Alunos que já atendem à condição nesse momento **não** recebem a mensagem de imediato; isso evita uma enxurrada de lembretes de uma só vez. Em regras de atividade, a contagem começa quando a atividade fica disponível para o aluno.
+> **Importante:** vale a data mais recente entre início efetivo da inscrição, início do curso e ativação da regra. Para atividade incompleta, também se aguarda a primeira observação de disponibilidade. Pausar e retomar não zera o prazo nem o contador.
+
+### Convite para o primeiro acesso
+
+Escolha **Que nunca acessaram o curso**, informe **3** em **Dias** e revise o convite sugerido. Quem entrou uma única vez, mesmo há 90 dias, fica de fora. O Moodle pode apagar o último acesso ao cancelar a última inscrição. Se a pessoa for reinscrita e não restar registro de acesso nem de conclusão, ela poderá receber um novo convite. Os logs não são usados para reconstruir esse histórico.
+
+### Nova tentativa de questionário
+
+1. Confira a **Nota para aprovação** do item principal no livro de notas. Sem uma nota válida, não é possível ativar a regra. O plugin não altera a avaliação.
+2. Selecione a condição de reprovação e escolha o **Questionário**. Outras atividades não aparecem nesse campo.
+3. Defina os dias e o limite total. O prazo considera também o fim da tentativa, a disponibilização da nota e a liberação da próxima tentativa. Correção pendente, tentativa em andamento ou espera obrigatória impedem o envio. Valem as exceções individuais e de grupo.
+4. Revise o modelo e a prévia. Aprovação ou esgotamento interrompem os lembretes. Se novas tentativas forem concedidas após o esgotamento observado, o prazo recomeça quando o sistema detectar a liberação. Uma nova reprovação também reinicia o prazo, sem zerar as mensagens já enviadas.
+
+**Se não houver envio:** verifique se a nota está visível antes do encerramento. O cron não confirma senha, rede do aluno, Safe Exam Browser nem regras de acesso desconhecidas. Enquanto houver uma dessas exigências, o plugin não envia. Se uma restrição observada for retirada sem data de liberação registrada, o prazo começa quando a verificação detectar a disponibilidade. A contagem da prévia do questionário examina apenas quem tem tentativa real finalizada.
+
+**Exemplo:** dois módulos têm seis vídeos e uma avaliação cada, com certificados independentes. Só o Módulo I conta para concluir o curso. Use o convite de 3 dias, a regra de curso incompleto de 7 dias e a de atividade incompleta para um vídeo. Na avaliação do Módulo II, com duas tentativas, maior nota e mínima 7/10, quem tirar 5 na primeira pode receber um lembrete mesmo após concluir o curso. Com 7 ou mais, ou após a segunda reprovação, não recebe. Não é necessário mudar os certificados.
+
+**Evite duplicidade:** se o questionário exige aprovação para conclusão, uma reprovação pode atender também à regra de atividade incompleta. Prefira uma única regra para esse questionário. Inatividade também pode alcançar quem nunca entrou. As regras são independentes: espaçar prazos não elimina a sobreposição.
 
 ## 5. Escrever a mensagem e usar variáveis
 
@@ -118,7 +137,7 @@ Clique em **Prévia**. A página mostra o assunto e a mensagem **com as variáve
 
 ![Prévia da mensagem com o curso e o usuário usados](images/07-previa.png)
 
-Use **Contar alunos elegíveis** para saber quantos alunos poderiam receber a mensagem agora. A contagem é feita só quando você pede, porque pode demorar alguns segundos em cursos grandes.
+Use **Contar alunos elegíveis** para estimar o público. Nas duas novas condições, a prévia verifica também o primeiro acesso ou a situação do questionário, sem descontar prazos e mensagens já enviadas. Nas três anteriores, mantém a contagem geral de participantes aptos. A contagem pode ser parcial em cursos grandes e não agenda mensagens.
 
 ![Resultado da contagem de alunos elegíveis](images/08-previa-contagem.png)
 
